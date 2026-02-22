@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, Settings } from "lucide-react";
+import { LayoutDashboard, Settings, Mic } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -19,6 +19,7 @@ import { siteConfig } from "@/config/site";
 const iconMap = {
   LayoutDashboard,
   Settings,
+  Mic,
 } as const;
 
 export function AppSidebar() {

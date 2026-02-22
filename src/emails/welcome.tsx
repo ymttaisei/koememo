@@ -18,7 +18,7 @@ export default function WelcomeEmail({ name }: WelcomeEmailProps) {
   return (
     <Html>
       <Head />
-      <Preview>{siteConfig.nameJa}へようこそ</Preview>
+      <Preview>KoeMemoへようこそ — 喋るだけで、考えがまとまる。</Preview>
       <Body style={{ fontFamily: "sans-serif", backgroundColor: "#f6f6f6" }}>
         <Container
           style={{
@@ -30,19 +30,20 @@ export default function WelcomeEmail({ name }: WelcomeEmailProps) {
           }}
         >
           <Heading style={{ fontSize: "24px", marginBottom: "16px" }}>
-            {siteConfig.nameJa}へようこそ！
+            🎙️ KoeMemoへようこそ！
           </Heading>
           <Text style={{ fontSize: "16px", lineHeight: "1.6" }}>
             {name ? `${name}さん、` : ""}ご登録ありがとうございます。
           </Text>
           <Text style={{ fontSize: "16px", lineHeight: "1.6" }}>
-            さっそく使い始めましょう。
+            KoeMemoは、あなたの声を整理されたテキストに変換するAIメモサービスです。
+            ボタンを押して話すだけ。もう「メモし忘れた」はありません。
           </Text>
           <Link
             href={`${siteConfig.url}/dashboard`}
             style={{
               display: "inline-block",
-              backgroundColor: "#0a0a0a",
+              backgroundColor: "#e11d48",
               color: "#ffffff",
               padding: "12px 24px",
               borderRadius: "6px",
@@ -52,8 +53,18 @@ export default function WelcomeEmail({ name }: WelcomeEmailProps) {
               marginTop: "16px",
             }}
           >
-            ダッシュボードを開く
+            最初のメモを録音する →
           </Link>
+          <Text
+            style={{
+              fontSize: "13px",
+              color: "#6b7280",
+              marginTop: "24px",
+              lineHeight: "1.6",
+            }}
+          >
+            無料プランでは1日3回まで録音できます。Proプランにアップグレードすると無制限にご利用いただけます。
+          </Text>
         </Container>
       </Body>
     </Html>

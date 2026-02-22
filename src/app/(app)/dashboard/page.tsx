@@ -1,43 +1,40 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getSubscription } from "@/lib/supabase/queries";
-import { siteConfig } from "@/config/site";
+import { getMemos, getTodayMemoCount } from "@/actions/memo";
+import { isSubscribed } from "@/lib/supabase/queries";
+import { Recorder } from "@/components/features/recorder";
+import { MemoList } from "@/components/features/memo-list";
+import { FREE_TIER } from "@/types/memo";
 
 export default async function DashboardPage() {
-  const subscription = await getSubscription();
+  const [memos, todayCount, isPro] = await Promise.all([
+    getMemos(),
+    getTodayMemoCount(),
+    isSubscribed(),
+  ]);
 
-  if (!subscription) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-4 py-20">
-        <h2 className="text-2xl font-bold">プロプランにアップグレード</h2>
-        <p className="text-muted-foreground">
-          全機能をご利用いただくには、プロプランへの登録が必要です。
-        </p>
-        <a
-          href="/#pricing"
-          className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-        >
-          {siteConfig.pricing.plan.priceDisplay}/{siteConfig.pricing.plan.interval} で始める
-        </a>
-      </div>
-    );
-  }
+  const remainingToday = isPro
+    ? Infinity
+    : Math.max(0, FREE_TIER.maxMemosPerDay - todayCount);
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">ダッシュボード</h1>
-      <Card>
-        <CardHeader>
-          <CardTitle>ようこそ</CardTitle>
-          <CardDescription>
-            ここにプロダクト固有のメイン機能を配置してください。
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className="space-y-8">
+      <div className="flex flex-col items-center gap-6 py-6">
+        <Recorder isPro={isPro} remainingToday={remainingToday} />
+        {!isPro && (
           <p className="text-sm text-muted-foreground">
-            このカードを削除して、あなたのプロダクトのコア機能に置き換えてください。
+            本日の残り: {remainingToday} / {FREE_TIER.maxMemosPerDay} 回
+            <a
+              href="/#pricing"
+              className="ml-2 text-primary hover:underline"
+            >
+              Proプランで無制限に →
+            </a>
           </p>
-        </CardContent>
-      </Card>
+        )}
+      </div>
+      <div>
+        <h2 className="mb-4 text-lg font-semibold">最近のメモ</h2>
+        <MemoList memos={memos} />
+      </div>
     </div>
   );
 }

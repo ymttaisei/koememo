@@ -1,8 +1,7 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/config/site";
 
 export const runtime = "edge";
-export const alt = siteConfig.descriptionJa;
+export const alt = "KoeMemo — 喋るだけで、考えがまとまる。";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,18 +21,49 @@ export default async function Image() {
           padding: "60px",
         }}
       >
-        <div style={{ fontSize: 72, fontWeight: 700, marginBottom: 20 }}>
-          {siteConfig.nameJa}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "16px",
+            marginBottom: "32px",
+          }}
+        >
+          <div
+            style={{
+              width: "64px",
+              height: "64px",
+              borderRadius: "16px",
+              backgroundColor: "#e11d48",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "32px",
+            }}
+          >
+            🎙️
+          </div>
+          <div style={{ fontSize: 56, fontWeight: 700 }}>KoeMemo</div>
         </div>
         <div
           style={{
-            fontSize: 32,
-            opacity: 0.7,
+            fontSize: 36,
+            opacity: 0.9,
             textAlign: "center",
             maxWidth: 800,
+            marginBottom: "16px",
           }}
         >
-          {siteConfig.descriptionJa}
+          喋るだけで、考えがまとまる。
+        </div>
+        <div
+          style={{
+            fontSize: 24,
+            opacity: 0.5,
+            textAlign: "center",
+          }}
+        >
+          声メモAIサービス
         </div>
       </div>
     ),
